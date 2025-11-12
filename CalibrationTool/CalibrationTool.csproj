@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenCvSharp4" Version="4.8.0.20240129" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.8.0.20240129" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(BaslerPylonPath)' != ''">
+    <DefineConstants>$(DefineConstants);HAS_PYLON</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BaslerPylonPath)' != ''">
+    <Reference Include="Basler.Pylon">
+      <HintPath>$(BaslerPylonPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
